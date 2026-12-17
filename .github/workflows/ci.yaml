@@ -38,6 +38,7 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
+          mirror: ${{ case(matrix.os == 'linux/riscv', 'https://raw.githubusercontent.com/riseproject-dev/python-versions/main', '') }}
 
       - name: Install prerequisite Python libraries
         run:  pip install Cython mypy pytest setuptools
@@ -46,7 +47,7 @@ jobs:
         if:   runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -q --no-install-recommends --no-install-suggests libbz2-dev libcurl4-openssl-dev liblzma-dev
+          sudo apt-get install -qy --no-install-recommends --no-install-suggests libbz2-dev libcurl4-openssl-dev liblzma-dev
 
       - name: Update macOS build prerequisites
         if:   runner.os == 'macOS'
@@ -63,7 +64,7 @@ jobs:
         run: |
           case $RUNNER_OS in
           Linux)
-              sudo apt-get install -q --no-install-recommends --no-install-suggests samtools bcftools tabix
+              sudo apt-get install -qy --no-install-recommends --no-install-suggests samtools bcftools tabix
               ;;
           macOS)
               brew install -q samtools bcftools
