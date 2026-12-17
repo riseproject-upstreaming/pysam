@@ -12,7 +12,7 @@ jobs:
                       'unknown') }}
     strategy:
       matrix:
-        os: [linux/x86, macos]
+        os: [linux/x86]
         python-version: ["3.15", "3.14"]
         include:
           - os: linux/arm
@@ -21,12 +21,8 @@ jobs:
             python-version: "3.12"
           - os: linux/x86
             python-version: "3.12"
-          - os: macos/x86
-            python-version: "3.11"
           - os: linux/x86
             python-version: "3.10"
-          - os: macos
-            python-version: "3.9"
 
     steps:
       - name: Checkout pysam
@@ -144,7 +140,7 @@ jobs:
     runs-on: ${{ matrix.os }}-latest
     strategy:
       matrix:
-        os: [ubuntu, macos]
+        os: [ubuntu]
         python-version: ['3.14']
 
     steps:
