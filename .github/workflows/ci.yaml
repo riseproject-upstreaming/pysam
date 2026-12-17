@@ -7,6 +7,7 @@ permissions: {}
 jobs:
   direct:
     runs-on: ${{ case(matrix.os == 'linux/arm', 'ubuntu-26.04-arm', matrix.os == 'linux/x86', 'ubuntu-latest',
+                      matrix.os == 'linux/riscv', 'ubuntu-24.04-riscv',
                       matrix.os == 'macos',     'macos-latest',     matrix.os == 'macos/x86', 'macos-15-intel',
                       'unknown') }}
     strategy:
@@ -16,6 +17,8 @@ jobs:
         include:
           - os: linux/arm
             python-version: "3.13"
+          - os: linux/riscv
+            python-version: "3.12"
           - os: linux/x86
             python-version: "3.12"
           - os: macos/x86
